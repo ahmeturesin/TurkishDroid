@@ -3,21 +3,46 @@
 
 TurkishDroid is based on LineageOS 18.1 and PHH-TrebleDroid.
 
-## Android Version
+## Platform
 
-- Android: 11
+- Android version: 11
 - Base ROM: LineageOS 18.1
 - GSI framework: PHH-TrebleDroid
+- PHH branch: android-11.0
 
 ## Manifest Files
 
-- `default.xml`: Project manifest placeholder.
+- `default.xml`: Project manifest reference.
 - `treble.xml`: PHH-TrebleDroid Android 11 project definitions.
 
-## Source Setup
+## Source Initialization
 
-The PHH manifest must be included in the Repo workspace under:
+Initialize the LineageOS 18.1 source tree:
 
-`.repo/local_manifests/`
+```bash
+repo init -u https://github.com/LineageOS/android.git -b lineage-18.1 --git-lfs --no-clone-bundle
+```
 
-The manifest files in this repository are project configuration files. They do not download or build Android sources by themselves.
+## PHH Manifest Setup
+
+Copy the PHH manifest into the Repo local manifests directory:
+
+```bash
+mkdir -p .repo/local_manifests
+```
+
+The PHH manifest must be available at:
+
+`.repo/local_manifests/treble.xml`
+
+Then synchronize the Android sources:
+
+```bash
+repo sync -c -j2
+```
+
+## Important
+
+The files in this directory document source configuration.
+
+They do not independently download, synchronize, or build Android sources.
