@@ -1,44 +1,30 @@
 
-# Turkish Droid
+# Samsung Galaxy J4 (j4lte)
 
-**Turkish Droid** is a custom Android operating system project based on LineageOS 18.1 (Android 11).
+## Device Information
 
-## Project Information
+- Manufacturer: Samsung
+- Model: SM-J400F
+- Codename: j4lte
+- SoC: Exynos 7570
+- Hardware architecture: ARM64
+- Treble support: Yes
 
-- Project name: Turkish Droid
-- Android version: Android 11
+## TurkishDroid Target
+
+- Android version: 11
 - Base ROM: LineageOS 18.1
-- Initial target device: Samsung Galaxy J4 (j4lte)
-- Architecture: ARM64
-- Development platform: Ubuntu 24.04 LTS
+- GSI framework: PHH-TrebleDroid
+- GSI profile: treble_a64_bvS
 
-## Features
+## Device Role
 
-- Custom Turkish Droid interface
-- Custom system applications
-- Custom boot animation
-- Customized system settings
-- Turkish language support
-- Device-specific optimizations
+The Galaxy J4 is the initial compatibility and testing device for TurkishDroid.
 
-## Supported Devices
+TurkishDroid is designed as a Generic System Image (GSI), not as a device-specific ROM at this stage.
 
-| Device | Codename | Status |
-|---|---|---|
-| Samsung Galaxy J4 | j4lte | Planned |
+## Status
 
-## Development Status
-
-<escape>🚧</escape> Work in progress.
-
-This project is currently in its initial development stage.
-
-## Credits
-
-- Android Open Source Project (AOSP)
-- LineageOS
-- Samsung Galaxy J4 community developers
-
-## Disclaimer
-
-Turkish Droid is an independent community project. It is not affiliated with or endorsed by Google, Samsung or LineageOS.
+- Device compatibility: User-reported successful testing with an Andy Yan LineageOS 18.1 GSI.
+- TurkishDroid testing: Pending.
+- Device tree: Reference configuration only.
