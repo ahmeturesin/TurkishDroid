@@ -1,19 +1,20 @@
-# Turkish Droid - Samsung Galaxy J4 (j4lte)
+
+# TurkishDroid - Samsung Galaxy J4 (j4lte)
 # Exynos 7570
+#
+# Device configuration reference only.
+# Not a build-ready device tree.
 
 DEVICE_PATH := device/samsung/j4lte
 
-# Architecture
-TARGET_ARCH := arm64
-TARGET_ARCH_VARIANT := armv8-a
-TARGET_CPU_ABI := arm64-v8a
+# Hardware information
+TURKISHDROID_SOC := exynos7570
+TURKISHDROID_HARDWARE_ARCH := arm64
 
-# Platform
-TARGET_BOARD_PLATFORM := exynos7570
+# GSI configuration
+TURKISHDROID_GSI_ARCH := arm
+TURKISHDROID_BINDER_BITNESS := 64
+TURKISHDROID_GSI_PROFILE := treble_a64_bvS
 
-# Kernel configuration (to be verified)
-BOARD_KERNEL_BASE :=
-BOARD_KERNEL_PAGESIZE :=
-BOARD_KERNEL_CMDLINE :=
-
-# Device tree is not yet build-ready.
+# Kernel configuration
+# Values must be obtained from the verified device tree.
