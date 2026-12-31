@@ -1,30 +1,36 @@
 
-# Samsung Galaxy J4 (j4lte)
+# TurkishDroid
 
-## Device Information
+An Android 11 GSI project based on LineageOS 18.1 and PHH-TrebleDroid.
 
-- Manufacturer: Samsung
+## Project Information
+
+- Project: TurkishDroid
+- Version: 1.0.0
+- Android: 11
+- Base ROM: LineageOS 18.1
+- GSI Framework: PHH-TrebleDroid
+
+## Target Device
+
+- Samsung Galaxy J4
 - Model: SM-J400F
 - Codename: j4lte
 - SoC: Exynos 7570
-- Hardware architecture: ARM64
-- Treble support: Yes
 
-## TurkishDroid Target
+## GSI Configuration
 
-- Android version: 11
-- Base ROM: LineageOS 18.1
-- GSI framework: PHH-TrebleDroid
-- GSI profile: treble_a64_bvS
+- Profile: treble_a64_bvS
+- Architecture: ARM
+- Binder: 64-bit
+- Build variant: userdebug
 
-## Device Role
+## Project Status
 
-The Galaxy J4 is the initial compatibility and testing device for TurkishDroid.
+Development is in progress.
 
-TurkishDroid is designed as a Generic System Image (GSI), not as a device-specific ROM at this stage.
+The first goal is to prepare and test a TurkishDroid Android 11 GSI.
 
-## Status
+## License
 
-- Device compatibility: User-reported successful testing with an Andy Yan LineageOS 18.1 GSI.
-- TurkishDroid testing: Pending.
-- Device tree: Reference configuration only.
+License information will be added later.
