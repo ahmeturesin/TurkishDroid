@@ -1,14 +1,16 @@
-
-# Turkish Droid Version Information
+# TurkishDroid Version Configuration
 
 TURKISHDROID_VERSION_MAJOR := 1
 TURKISHDROID_VERSION_MINOR := 0
 TURKISHDROID_VERSION_MAINTENANCE := 0
 
-TURKISHDROID_VERSION := \
-    TurkishDroid-1.0.0
+TURKISHDROID_VERSION := 1.0.0
+TURKISHDROID_CODENAME := TurkishDroid
+TURKISHDROID_ANDROID_VERSION := 11
+TURKISHDROID_BASE := LineageOS 18.1
 
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     ro.turkishdroid.version=$(TURKISHDROID_VERSION) \
+    ro.turkishdroid.codename=$(TURKISHDROID_CODENAME) \
     ro.turkishdroid.device=j4lte \
-    ro.turkishdroid.android_version=11
+    ro.turkishdroid.android_version=$(TURKISHDROID_ANDROID_VERSION)
