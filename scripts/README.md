@@ -16,7 +16,7 @@ This script integrates TurkishDroid configuration into the PHH-TrebleDroid Andro
 Run the script from the root directory of the synchronized Android source tree:
 
 ```bash
-bash scripts/apply-turkishdroid.sh
+bash vendor/turkishdroid/scripts/apply-turkishdroid.sh
 ```
 
 ## Requirements
@@ -24,6 +24,6 @@ bash scripts/apply-turkishdroid.sh
 - LineageOS 18.1 source tree
 - PHH-TrebleDroid Android 11 sources
 - Generated PHH GSI product files
-- TurkishDroid repository available in the source tree
+- TurkishDroid repository available at `vendor/turkishdroid/`
 
 The script must be run after source synchronization.
