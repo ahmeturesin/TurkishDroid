@@ -1,10 +1,13 @@
-# Turkish Droid - Samsung Galaxy J4
 
-PRODUCT_NAME := turkishdroid_j4lte
-PRODUCT_DEVICE := j4lte
-PRODUCT_BRAND := samsung
-PRODUCT_MODEL := SM-J400F
-PRODUCT_MANUFACTURER := samsung
+# TurkishDroid - Samsung Galaxy J4
+# Device information for compatibility documentation
 
-# Turkish Droid version configuration
-$(call inherit-product, vendor/turkishdroid/config/version.mk)
+TURKISHDROID_DEVICE_CODENAME := j4lte
+TURKISHDROID_DEVICE_MODEL := SM-J400F
+TURKISHDROID_DEVICE_BRAND := samsung
+TURKISHDROID_DEVICE_MANUFACTURER := samsung
+
+# Target platform
+TURKISHDROID_ANDROID_VERSION := 11
+TURKISHDROID_BASE := lineage-18.1
+TURKISHDROID_GSI_PROFILE := treble_a64_bvS
