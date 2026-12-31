@@ -1,0 +1,17 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+
+    <remote
+        name="github"
+        fetch="https://github.com/" />
+
+    <default
+        remote="github"
+        revision="lineage-18.1"
+        sync-j="2" />
+
+    <!-- Turkish Droid Android 11 project -->
+    <!-- Device-specific repositories will be added after verification. -->
+
+</manifest>
