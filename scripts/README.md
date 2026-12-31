@@ -1,29 +1,44 @@
 
 # TurkishDroid Build Scripts
 
+This directory contains scripts used to prepare and integrate TurkishDroid into an Android source tree.
+
 ## apply-turkishdroid.sh
 
-This script integrates TurkishDroid configuration into the PHH-TrebleDroid Android 11 GSI target.
+Integrates the TurkishDroid product configuration into the PHH-TrebleDroid Android 11 GSI target.
 
-## Target
+### Target
 
 - PHH target: treble_a64_bvS
 - Android: 11
 - Base: LineageOS 18.1
 
-## Usage
+### Usage
 
-Run the script from the root directory of the synchronized Android source tree:
+Run from the Android source root:
 
 ```bash
 bash vendor/turkishdroid/scripts/apply-turkishdroid.sh
 ```
 
-## Requirements
+## setup-turkishdroid.sh
 
-- LineageOS 18.1 source tree
-- PHH-TrebleDroid Android 11 sources
-- Generated PHH GSI product files
-- TurkishDroid repository available at `vendor/turkishdroid/`
+Clones the TurkishDroid repository into the Android source tree.
 
-The script must be run after source synchronization.
+### Usage
+
+Run from the Android source root:
+
+```bash
+bash vendor/turkishdroid/scripts/setup-turkishdroid.sh
+```
+
+### Requirements
+
+- Git installed
+- Network access
+- Initialized Android source tree
+
+## Important
+
+These scripts are preparation tools. A successful Android build requires a synchronized LineageOS 18.1 and PHH-TrebleDroid source tree.
