@@ -42,7 +42,6 @@ jobs:
           source build/envsetup.sh
           lunch treble_a64_bvS-userdebug
           echo "ANDROID_SOURCE_DIR=$ANDROID_SOURCE_DIR" >> "$GITHUB_ENV"
-          echo "$PWD/prebuilts/python/linux-x86/2.7.5/bin" >> "$GITHUB_PATH"
 
       - name: Build GSI system image
         shell: bash
@@ -58,7 +57,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: TurkishDroid-Android11-treble_a64_bvS
-          path: |
-            ${{ inputs.source_dir }}/out/target/product/treble_a64_bvS/system.img
+          path: ${{ inputs.source_dir }}/out/target/product/phhgsi_a64_ab/system.img
           if-no-files-found: error
           retention-days: 14
