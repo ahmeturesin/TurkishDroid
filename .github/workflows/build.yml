@@ -1,0 +1,64 @@
+name: TurkishDroid Android 11 GSI Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_dir:
+        description: "Existing WSL Android source tree"
+        required: true
+        default: "/home/ahmet/android/turkishdroid"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Android 11 source builds need far more disk than GitHub-hosted runners provide.
+    # Register a self-hosted Linux x64 runner inside the WSL Ubuntu environment.
+    runs-on: [self-hosted, Linux, X64]
+    timeout-minutes: 360
+    env:
+      ANDROID_SOURCE_DIR: ${{ inputs.source_dir }}
+
+    steps:
+      - name: Validate existing Android source tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d "$ANDROID_SOURCE_DIR/.repo"
+          test -f "$ANDROID_SOURCE_DIR/build/envsetup.sh"
+          test -f "$ANDROID_SOURCE_DIR/device/phh/treble/treble_a64_bvS.mk"
+          test -d "$ANDROID_SOURCE_DIR/cts"
+          echo "Android source tree found: $ANDROID_SOURCE_DIR"
+
+      - name: Configure Android 11 build environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$ANDROID_SOURCE_DIR"
+          test -x prebuilts/python/linux-x86/2.7.5/bin/python2.7
+          export PATH="$PWD/prebuilts/python/linux-x86/2.7.5/bin:$PATH"
+          source build/envsetup.sh
+          lunch treble_a64_bvS-userdebug
+          echo "ANDROID_SOURCE_DIR=$ANDROID_SOURCE_DIR" >> "$GITHUB_ENV"
+          echo "$PWD/prebuilts/python/linux-x86/2.7.5/bin" >> "$GITHUB_PATH"
+
+      - name: Build GSI system image
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$ANDROID_SOURCE_DIR"
+          export PATH="$PWD/prebuilts/python/linux-x86/2.7.5/bin:$PATH"
+          source build/envsetup.sh
+          lunch treble_a64_bvS-userdebug
+          m -j4 systemimage
+
+      - name: Upload GSI image
+        uses: actions/upload-artifact@v4
+        with:
+          name: TurkishDroid-Android11-treble_a64_bvS
+          path: |
+            ${{ inputs.source_dir }}/out/target/product/treble_a64_bvS/system.img
+          if-no-files-found: error
+          retention-days: 14
