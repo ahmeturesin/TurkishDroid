@@ -14,8 +14,6 @@ permissions:
 
 jobs:
   build:
-    # Android 11 source builds need far more disk than GitHub-hosted runners provide.
-    # Register a self-hosted Linux x64 runner inside the WSL Ubuntu environment.
     runs-on: [self-hosted, Linux, X64]
     timeout-minutes: 360
     env:
@@ -25,7 +23,7 @@ jobs:
       - name: Validate existing Android source tree
         shell: bash
         run: |
-          set -euo pipefail
+          set -eo pipefail
           test -d "$ANDROID_SOURCE_DIR/.repo"
           test -f "$ANDROID_SOURCE_DIR/build/envsetup.sh"
           test -f "$ANDROID_SOURCE_DIR/device/phh/treble/treble_a64_bvS.mk"
@@ -35,7 +33,7 @@ jobs:
       - name: Configure Android 11 build environment
         shell: bash
         run: |
-          set -euo pipefail
+          set -eo pipefail
           cd "$ANDROID_SOURCE_DIR"
           test -x prebuilts/python/linux-x86/2.7.5/bin/python2.7
           export PATH="$PWD/prebuilts/python/linux-x86/2.7.5/bin:$PATH"
@@ -46,7 +44,7 @@ jobs:
       - name: Build GSI system image
         shell: bash
         run: |
-          set -euo pipefail
+          set -eo pipefail
           cd "$ANDROID_SOURCE_DIR"
           export PATH="$PWD/prebuilts/python/linux-x86/2.7.5/bin:$PATH"
           source build/envsetup.sh
